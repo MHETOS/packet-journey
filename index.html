@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Packet Journey — OSI Encapsulation Visualizer</title>
+  <meta name="description" content="Watch a packet get wrapped layer by layer through the OSI model, then unwrapped on the other side. Interactive, offline, no build step.">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <p class="eyebrow">OSI model · interactive</p>
+      <h1>Packet Journey</h1>
+      <p class="lede">Type a message, press play, and watch it get wrapped in headers on the way
+        down the OSI stack — then unwrapped, layer by layer, on the receiving side.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="panel controls" aria-label="Journey controls">
+      <div class="control-row">
+        <label class="payload-label" for="payload">Payload</label>
+        <input id="payload" type="text" value="GET /index.html" maxlength="80"
+               autocomplete="off" spellcheck="false">
+      </div>
+      <div class="control-row buttons">
+        <div class="segmented" role="group" aria-label="Direction">
+          <button id="mode-encap" type="button" class="seg active" aria-pressed="true">Encapsulation ↓</button>
+          <button id="mode-decap" type="button" class="seg" aria-pressed="false">Decapsulation ↑</button>
+        </div>
+        <button id="btn-play" type="button" class="primary">▶ Play</button>
+        <button id="btn-step" type="button">Step →</button>
+        <button id="btn-reset" type="button">Reset</button>
+        <label class="speed">Speed
+          <select id="speed">
+            <option value="1600">Slow</option>
+            <option value="1000" selected>Normal</option>
+            <option value="450">Fast</option>
+          </select>
+        </label>
+      </div>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="stage" aria-label="OSI layers">
+      <ol id="layers" class="layers"></ol>
+
+      <aside class="panel detail" aria-label="Layer details">
+        <h2 id="detail-title">Pick a layer</h2>
+        <p id="detail-role">Press Play, step through the journey, or click any layer to inspect it.</p>
+        <dl class="detail-grid">
+          <div><dt>PDU</dt><dd id="detail-pdu">—</dd></div>
+          <div><dt>Typical device</dt><dd id="detail-device">—</dd></div>
+          <div><dt>Protocols</dt><dd id="detail-protocols">—</dd></div>
+          <div><dt>Header fields</dt><dd id="detail-fields">—</dd></div>
+        </dl>
+        <h3>On the wire right now</h3>
+        <div id="wire" class="wire" aria-live="polite"></div>
+        <p id="wire-size" class="wire-size"></p>
+      </aside>
+    </section>
+
+    <section class="panel quiz" aria-label="Quiz">
+      <div class="quiz-head">
+        <h2>Quiz mode</h2>
+        <p id="quiz-score" class="quiz-score">Score: 0 / 10</p>
+      </div>
+      <p class="quiz-intro">Ten questions on encapsulation, PDUs, devices and ports.
+        You get the explanation as soon as you answer.</p>
+      <div id="quiz-body"></div>
+      <button id="quiz-restart" type="button">Restart quiz</button>
+    </section>
+
+    <footer class="site-footer">
+      <p>Built by WAHBI Mohamed Amine (@MHETOS) · Pure HTML/CSS/JS — no build step, no CDN, works offline.
+        Header sizes shown are the classic teaching values (TCP 20 B, IPv4 20 B, Ethernet 14 B + 4 B FCS).</p>
+    </footer>
+  </main>
+
+  <script src="js/core.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
